@@ -1,0 +1,61 @@
+[package]
+name = "music-app"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "Terminal music player in Rust"
+
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[[bin]]
+name = "music"
+path = "src/main.rs"
+
+[dependencies.music-format]
+package = "music-format-core"
+path = "crates/format-core"
+[dependencies.music-storage]
+package = "music-storage-core"
+path = "crates/storage-core"
+[dependencies.music-search]
+package = "music-search-core"
+path = "crates/search-core"
+[dependencies.music-player]
+package = "music-player-core"
+path = "crates/player-core"
+[dependencies.music-sync]
+package = "music-sync-core"
+path = "crates/sync-core"
+[dependencies.ratatui]
+version = "0.30.2"
+default-features = false
+features = ["crossterm", "layout-cache"]
+[dependencies.crossterm]
+version = "0.29"
+[dependencies.tui-input]
+version = "0.15.5"
+default-features = false
+features = ["crossterm"]
+[dependencies.ctrlc]
+version = "3.5.3"
+features = ["termination"]
+[dependencies.tempfile]
+version = "3.27.0"
+
+[profile.release]
+lto = true
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"
+
+[workspace]
+members = ["crates/*-core"]
+resolver = "3"

@@ -1,0 +1,20 @@
+[package]
+name = "music-format-core"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+
+# Reuse the validated implementation without linking its C bridge entry points.
+[lib]
+path = "src/port.rs"
+
+[dependencies]
+vte = { version = "0.14.1", default-features = false }
+unicode-properties = { version = "=0.1.4", default-features = false, features = ["general-category"] }
+unicode-segmentation = "1.13.3"
+unicode-width = "=0.2.2"
+east-asian-width = "0.1.0"
+
+[dev-dependencies]
+serde_json = "1"
